@@ -63,7 +63,8 @@ def run(sql: str, conn: sqlite3.Connection | None = None, timeout: float = TIMEO
         if "not authorized" in msg or "readonly" in msg:
             raise SqlRefused("only read-only queries are allowed") from e
         raise
-    except sqlite3.ProgrammingError as e:  # "You can only execute one statement at a time"
+    except (sqlite3.ProgrammingError, sqlite3.Warning) as e:
+        # one statement only: Python 3.11 and older raise Warning, 3.12 and newer raise ProgrammingError
         raise SqlRefused(str(e)) from e
     except sqlite3.DatabaseError as e:
         if "not authorized" in str(e).lower():
