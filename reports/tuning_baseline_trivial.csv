@@ -1,0 +1,51 @@
+id,family,difficulty,question,verdict,detail,pred_sql
+Q003,customers_in_country,easy,What is the number of customers located in France?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q005,customers_in_country,easy,How many customers are from Germany?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q006,customers_in_country,easy,How many customers are from United Kingdom?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q007,tracks_longer_than,easy,How many tracks are longer than 3 minutes?,wrong_values,,SELECT COUNT(*) FROM Track
+Q009,tracks_longer_than,easy,Count the tracks that last more than 5 minutes.,wrong_values,,SELECT COUNT(*) FROM Track
+Q012,tracks_longer_than,easy,How many tracks are longer than 10 minutes?,wrong_values,,SELECT COUNT(*) FROM Track
+Q013,invoices_in_year,easy,How many invoices were issued in 2020?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q015,invoices_in_year,easy,How many invoices were issued in 2022?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q016,invoices_in_year,easy,How many invoices were issued in 2023?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q020,employees_by_title,easy,Who are the employees titled 'IT Staff'? Give their full names.,wrong_row_count,,SELECT COUNT(*) FROM Employee
+Q021,employees_by_title,easy,List the full names of all employees whose title is 'General Manager'.,wrong_values,,SELECT COUNT(*) FROM Employee
+Q022,employees_by_title,easy,List the full names of all employees whose title is 'IT Manager'.,wrong_values,,SELECT COUNT(*) FROM Employee
+Q026,top_artists_by_albums,medium,Which 6 artists have the most albums? Return the artist name and the number of albums.,wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q027,top_artists_by_albums,medium,Which 7 artists have the most albums? Return the artist name and the number of albums.,wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q030,revenue_by_genre,medium,What is the total revenue from Metal tracks?,wrong_values,,SELECT COUNT(*) FROM Track
+Q031,revenue_by_genre,medium,How much revenue did the Jazz genre generate?,wrong_values,,SELECT COUNT(*) FROM Genre
+Q032,revenue_by_genre,medium,What is the total revenue from Pop tracks?,wrong_values,,SELECT COUNT(*) FROM Track
+Q034,tracks_on_album,medium,Count the tracks of the album titled 'Let There Be Rock'.,wrong_values,,SELECT COUNT(*) FROM Track
+Q036,tracks_on_album,medium,How many tracks are on the album 'Jagged Little Pill'?,wrong_values,,SELECT COUNT(*) FROM Track
+Q038,tracks_on_album,medium,"How many tracks are on the album 'Chronicle, Vol. 1'?",wrong_values,,SELECT COUNT(*) FROM Track
+Q042,top_customer_in_year,medium,"Who was the biggest-spending customer in 2024, and how much did they spend? Give the full name.",wrong_column_count,,SELECT COUNT(*) FROM Customer
+Q043,top_customer_in_year,medium,Which customer spent the most in 2025? Return the customer's full name and the total spent.,wrong_column_count,,SELECT COUNT(*) FROM Customer
+Q044,top_countries_by_revenue,medium,What were the 3 highest-grossing billing countries in 2021? Return each country and its revenue.,wrong_row_count,,SELECT 1
+Q045,top_countries_by_revenue,medium,What were the 3 highest-grossing billing countries in 2022? Return each country and its revenue.,wrong_row_count,,SELECT 1
+Q046,top_countries_by_revenue,medium,What were the 4 highest-grossing billing countries in 2023? Return each country and its revenue.,wrong_row_count,,SELECT 1
+Q050,avg_invoice_by_country,medium,What is the average invoice total for invoices billed to USA?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q053,avg_invoice_by_country,medium,Average value of an invoice billed in Brazil?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q055,avg_invoice_by_country,medium,What is the average invoice total for invoices billed to Ireland?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q056,customers_never_bought_genre,hard,Count the customers who have not bought any Metal track.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q058,customers_never_bought_genre,hard,How many customers have never purchased a Jazz track?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q059,customers_never_bought_genre,hard,Count the customers who have not bought any Blues track.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q062,top_genre_each_year,hard,"For each year, which genre sold the most tracks? Return the year, the genre name and the number of tracks sold.",wrong_row_count,,SELECT COUNT(*) FROM Genre
+Q065,agent_revenue_ranking,hard,Which support agents bring in the most revenue through their customers in 2022? List full name and revenue in descending order.,wrong_row_count,,SELECT COUNT(*) FROM Customer
+Q067,agent_revenue_ranking,hard,"Rank the sales support agents by the revenue from the customers they support in 2024. Return the agent's full name and the revenue, highest first.",wrong_row_count,,SELECT COUNT(*) FROM Customer
+Q068,agent_revenue_ranking,hard,Which support agents bring in the most revenue through their customers in 2025? List full name and revenue in descending order.,wrong_row_count,,SELECT COUNT(*) FROM Customer
+Q069,top_customers_revenue_share,hard,What percentage of total revenue comes from the top 3 customers by spend? Round to 2 decimals.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q072,top_customers_revenue_share,hard,"The 15 biggest customers account for what share of total revenue, as a percentage with 2 decimals?",wrong_values,,SELECT COUNT(*) FROM Customer
+Q073,top_customers_revenue_share,hard,"The 20 biggest customers account for what share of total revenue, as a percentage with 2 decimals?",wrong_values,,SELECT COUNT(*) FROM Customer
+Q074,monthly_revenue_change,hard,"Give the month-by-month revenue for 2021 (month number, revenue) and the difference from the month before; leave the first month's difference empty.",wrong_row_count,,SELECT 1
+Q075,monthly_revenue_change,hard,"For 2022, list each month with its revenue and the change versus the previous month. The first month has no change.",wrong_row_count,,SELECT 1
+Q076,monthly_revenue_change,hard,"For 2023, list each month with its revenue and the change versus the previous month. The first month has no change.",wrong_row_count,,SELECT 1
+Q079,artists_in_many_playlists,hard,"List artists whose tracks appear in over 2 distinct playlists, with that number.",wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q080,artists_in_many_playlists,hard,"List artists whose tracks appear in over 3 distinct playlists, with that number.",wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q082,artists_in_many_playlists,hard,Which artists have tracks in more than 5 different playlists? Return the artist name and the number of distinct playlists.,wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q085,above_average_customers,hard,How many customers spent more than the average customer in 2021?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q086,above_average_customers,hard,Count the customers whose total spend in 2022 is above the average customer's spend.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q089,above_average_customers,hard,Count the customers whose total spend in 2025 is above the average customer's spend.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q092,longest_track_in_genre,hard,Find the Metal track with the greatest duration; give the name and the duration in minutes (2 decimals).,wrong_column_count,,SELECT COUNT(*) FROM Track
+Q093,longest_track_in_genre,hard,"What is the longest Latin track? Return its name and its length in minutes, rounded to 2 decimals.",wrong_column_count,,SELECT COUNT(*) FROM Track
+Q094,longest_track_in_genre,hard,"What is the longest Pop track? Return its name and its length in minutes, rounded to 2 decimals.",wrong_column_count,,SELECT COUNT(*) FROM Track

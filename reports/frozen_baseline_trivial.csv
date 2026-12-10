@@ -1,0 +1,46 @@
+id,family,difficulty,question,verdict,detail,pred_sql
+Q001,customers_in_country,easy,How many customers are from USA?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q002,customers_in_country,easy,How many customers are from Canada?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q004,customers_in_country,easy,How many customers are from Brazil?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q008,tracks_longer_than,easy,How many tracks are longer than 4 minutes?,wrong_values,,SELECT COUNT(*) FROM Track
+Q010,tracks_longer_than,easy,How many tracks are longer than 6 minutes?,wrong_values,,SELECT COUNT(*) FROM Track
+Q011,tracks_longer_than,easy,How many tracks are longer than 8 minutes?,wrong_values,,SELECT COUNT(*) FROM Track
+Q014,invoices_in_year,easy,How many invoices were issued in 2021?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q017,invoices_in_year,easy,What is the number of invoices dated in 2024?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q018,invoices_in_year,easy,How many invoices were issued in 2025?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q019,employees_by_title,easy,Who are the employees titled 'Sales Support Agent'? Give their full names.,wrong_row_count,,SELECT COUNT(*) FROM Employee
+Q023,employees_by_title,easy,Who are the employees titled 'Sales Manager'? Give their full names.,wrong_values,,SELECT COUNT(*) FROM Employee
+Q024,top_artists_by_albums,medium,"Name the top 3 artists by album count, with their album counts.",wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q025,top_artists_by_albums,medium,"Name the top 5 artists by album count, with their album counts.",wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q028,revenue_by_genre,medium,How much revenue did the Rock genre generate?,wrong_values,,SELECT COUNT(*) FROM Genre
+Q029,revenue_by_genre,medium,What is the total revenue from Latin tracks?,wrong_values,,SELECT COUNT(*) FROM Track
+Q033,revenue_by_genre,medium,How much revenue did the Blues genre generate?,wrong_values,,SELECT COUNT(*) FROM Genre
+Q035,tracks_on_album,medium,Count the tracks of the album titled 'Big Ones'.,wrong_values,,SELECT COUNT(*) FROM Track
+Q037,tracks_on_album,medium,Count the tracks of the album titled 'Greatest Hits'.,wrong_values,,SELECT COUNT(*) FROM Track
+Q039,tracks_on_album,medium,Count the tracks of the album titled 'Minha Historia'.,wrong_values,,SELECT COUNT(*) FROM Track
+Q040,top_customer_in_year,medium,Which customer spent the most in 2022? Return the customer's full name and the total spent.,wrong_column_count,,SELECT COUNT(*) FROM Customer
+Q041,top_customer_in_year,medium,"Who was the biggest-spending customer in 2023, and how much did they spend? Give the full name.",wrong_column_count,,SELECT COUNT(*) FROM Customer
+Q047,top_countries_by_revenue,medium,"List the top 2 billing countries by revenue in 2024, with revenue.",wrong_row_count,,SELECT 1
+Q048,top_countries_by_revenue,medium,What were the 3 highest-grossing billing countries in 2025? Return each country and its revenue.,wrong_row_count,,SELECT 1
+Q049,top_countries_by_revenue,medium,What were the 5 highest-grossing billing countries in 2023? Return each country and its revenue.,wrong_row_count,,SELECT 1
+Q051,avg_invoice_by_country,medium,Average value of an invoice billed in Canada?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q052,avg_invoice_by_country,medium,Average value of an invoice billed in France?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q054,avg_invoice_by_country,medium,Average value of an invoice billed in Germany?,wrong_values,,SELECT COUNT(*) FROM Invoice
+Q057,customers_never_bought_genre,hard,Count the customers who have not bought any Latin track.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q060,customers_never_bought_genre,hard,How many customers have never purchased a Reggae track?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q061,customers_never_bought_genre,hard,How many customers have never purchased a Pop track?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q063,agent_revenue_ranking,hard,"Rank the sales support agents by the revenue from the customers they support. Return the agent's full name and the revenue, highest first.",wrong_row_count,,SELECT COUNT(*) FROM Customer
+Q064,agent_revenue_ranking,hard,Which support agents bring in the most revenue through their customers in 2021? List full name and revenue in descending order.,wrong_row_count,,SELECT COUNT(*) FROM Customer
+Q066,agent_revenue_ranking,hard,Which support agents bring in the most revenue through their customers in 2023? List full name and revenue in descending order.,wrong_row_count,,SELECT COUNT(*) FROM Customer
+Q070,top_customers_revenue_share,hard,What percentage of total revenue comes from the top 5 customers by spend? Round to 2 decimals.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q071,top_customers_revenue_share,hard,What percentage of total revenue comes from the top 10 customers by spend? Round to 2 decimals.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q077,monthly_revenue_change,hard,"Give the month-by-month revenue for 2024 (month number, revenue) and the difference from the month before; leave the first month's difference empty.",wrong_row_count,,SELECT 1
+Q078,monthly_revenue_change,hard,"For 2025, list each month with its revenue and the change versus the previous month. The first month has no change.",wrong_row_count,,SELECT 1
+Q081,artists_in_many_playlists,hard,"List artists whose tracks appear in over 4 distinct playlists, with that number.",wrong_row_count,,SELECT COUNT(*) FROM Artist
+Q083,artists_in_many_playlists,hard,"List artists whose tracks appear in over 6 distinct playlists, with that number.",wrong_column_count,,SELECT COUNT(*) FROM Artist
+Q084,above_average_customers,hard,How many customers spent more than the average customer?,wrong_values,,SELECT COUNT(*) FROM Customer
+Q087,above_average_customers,hard,Count the customers whose total spend in 2023 is above the average customer's spend.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q088,above_average_customers,hard,Count the customers whose total spend in 2024 is above the average customer's spend.,wrong_values,,SELECT COUNT(*) FROM Customer
+Q090,longest_track_in_genre,hard,"What is the longest Rock track? Return its name and its length in minutes, rounded to 2 decimals.",wrong_column_count,,SELECT COUNT(*) FROM Track
+Q091,longest_track_in_genre,hard,"What is the longest Jazz track? Return its name and its length in minutes, rounded to 2 decimals.",wrong_column_count,,SELECT COUNT(*) FROM Track
+Q095,longest_track_in_genre,hard,"What is the longest Blues track? Return its name and its length in minutes, rounded to 2 decimals.",wrong_column_count,,SELECT COUNT(*) FROM Track
