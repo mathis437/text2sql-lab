@@ -1,0 +1,2 @@
+{"at": "2026-12-10T14:24:57+00:00", "tag": "v2", "event": "export_frozen", "prompt_sha": "df29320d087704b3"}
+{"at": "2026-12-10T14:25:08+00:00", "tag": "v2", "event": "score_frozen", "repeat": false, "passed": true}

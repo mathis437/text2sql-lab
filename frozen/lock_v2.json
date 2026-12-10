@@ -1,0 +1,20 @@
+{
+  "baseline_tag": "baseline_trivial",
+  "benchmark_fingerprint": "4c4ac2fa0e09d905",
+  "comparison_rules_hash": "9f88ccab6f1d01ad",
+  "created": "2026-12-10T14:24:56+00:00",
+  "criterion": {
+    "min_accuracy": 0.8,
+    "min_wilson_lower_bound": 0.65
+  },
+  "frozen_ids": "68c5ab8207c2cff1",
+  "prompt_path": "prompts/v2.txt",
+  "prompt_sha": "df29320d087704b3",
+  "tag": "v2",
+  "tuning_accuracy_at_freeze": {
+    "accuracy": 1.0,
+    "correct": 50,
+    "n": 50
+  },
+  "tuning_ids": "ad941882d9e51b3d"
+}
