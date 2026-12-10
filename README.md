@@ -21,7 +21,7 @@ The pass bar (accuracy at least 80% and Wilson lower bound at least 65%) was wri
 
 ![Accuracy by run](docs/fig_accuracy.png)
 
-Interactive explorer of every question, generated SQL and reference SQL: `docs/demo.html` (serve `docs/` with `python -m http.server`).
+**[Open the live explorer](https://mathis437.github.io/text2sql-lab/demo.html)**: every question with the generated SQL next to the reference SQL, filterable by difficulty, family and verdict. To run it locally, serve `docs/` with `python -m http.server`.
 
 ## What is in here
 
