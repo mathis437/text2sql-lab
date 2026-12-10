@@ -1,0 +1,96 @@
+id,sql
+Q001,SELECT COUNT(*) FROM Customer WHERE Country = 'USA';
+Q002,SELECT COUNT(*) FROM Customer WHERE Country = 'Canada';
+Q003,SELECT COUNT(*) FROM Customer WHERE Country = 'France';
+Q004,SELECT COUNT(*) FROM Customer WHERE Country = 'Brazil';
+Q005,SELECT COUNT(*) FROM Customer WHERE Country = 'Germany';
+Q006,SELECT COUNT(*) FROM Customer WHERE Country = 'United Kingdom';
+Q007,SELECT COUNT(*) FROM Track WHERE Milliseconds > 180000;
+Q008,SELECT COUNT(*) FROM Track WHERE Milliseconds > 240000;
+Q009,SELECT COUNT(*) FROM Track WHERE Milliseconds > 300000;
+Q010,SELECT COUNT(*) FROM Track WHERE Milliseconds > 360000;
+Q011,SELECT COUNT(*) FROM Track WHERE Milliseconds > 480000;
+Q012,SELECT COUNT(*) FROM Track WHERE Milliseconds > 600000;
+Q013,"SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2020';"
+Q014,"SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2021';"
+Q015,"SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2022';"
+Q016,"SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2023';"
+Q017,"SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2024';"
+Q018,"SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2025';"
+Q019,SELECT FirstName || ' ' || LastName FROM Employee WHERE Title = 'Sales Support Agent';
+Q020,SELECT FirstName || ' ' || LastName FROM Employee WHERE Title = 'IT Staff';
+Q021,SELECT FirstName || ' ' || LastName FROM Employee WHERE Title = 'General Manager';
+Q022,SELECT FirstName || ' ' || LastName FROM Employee WHERE Title = 'IT Manager';
+Q023,SELECT FirstName || ' ' || LastName FROM Employee WHERE Title = 'Sales Manager';
+Q024,"SELECT ar.Name, COUNT(al.AlbumId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY n DESC LIMIT 3;"
+Q025,"SELECT ar.Name, COUNT(al.AlbumId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY n DESC LIMIT 5;"
+Q026,"SELECT ar.Name, COUNT(al.AlbumId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY n DESC LIMIT 6;"
+Q027,"SELECT ar.Name, COUNT(al.AlbumId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY n DESC LIMIT 7;"
+Q028,SELECT SUM(il.UnitPrice * il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Rock';
+Q029,SELECT SUM(il.UnitPrice * il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Latin';
+Q030,SELECT SUM(il.UnitPrice * il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Metal';
+Q031,SELECT SUM(il.UnitPrice * il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Jazz';
+Q032,SELECT SUM(il.UnitPrice * il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Pop';
+Q033,SELECT SUM(il.UnitPrice * il.Quantity) FROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Blues';
+Q034,SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId WHERE al.Title = 'Let There Be Rock';
+Q035,SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId WHERE al.Title = 'Big Ones';
+Q036,SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId WHERE al.Title = 'Jagged Little Pill';
+Q037,SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId WHERE al.Title = 'Greatest Hits';
+Q038,"SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId WHERE al.Title = 'Chronicle, Vol. 1';"
+Q039,SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId WHERE al.Title = 'Minha Historia';
+Q040,"SELECT c.FirstName || ' ' || c.LastName, SUM(i.Total) AS spent FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2022' GROUP BY c.CustomerId ORDER BY spent DESC LIMIT 1;"
+Q041,"SELECT c.FirstName || ' ' || c.LastName, SUM(i.Total) AS spent FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2023' GROUP BY c.CustomerId ORDER BY spent DESC LIMIT 1;"
+Q042,"SELECT c.FirstName || ' ' || c.LastName, SUM(i.Total) AS spent FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2024' GROUP BY c.CustomerId ORDER BY spent DESC LIMIT 1;"
+Q043,"SELECT c.FirstName || ' ' || c.LastName, SUM(i.Total) AS spent FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2025' GROUP BY c.CustomerId ORDER BY spent DESC LIMIT 1;"
+Q044,"SELECT BillingCountry, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2021' GROUP BY BillingCountry ORDER BY rev DESC LIMIT 3;"
+Q045,"SELECT BillingCountry, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2022' GROUP BY BillingCountry ORDER BY rev DESC LIMIT 3;"
+Q046,"SELECT BillingCountry, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2023' GROUP BY BillingCountry ORDER BY rev DESC LIMIT 4;"
+Q047,"SELECT BillingCountry, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2024' GROUP BY BillingCountry ORDER BY rev DESC LIMIT 2;"
+Q048,"SELECT BillingCountry, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2025' GROUP BY BillingCountry ORDER BY rev DESC LIMIT 3;"
+Q049,"SELECT BillingCountry, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2023' GROUP BY BillingCountry ORDER BY rev DESC LIMIT 5;"
+Q050,SELECT AVG(Total) FROM Invoice WHERE BillingCountry = 'USA';
+Q051,SELECT AVG(Total) FROM Invoice WHERE BillingCountry = 'Canada';
+Q052,SELECT AVG(Total) FROM Invoice WHERE BillingCountry = 'France';
+Q053,SELECT AVG(Total) FROM Invoice WHERE BillingCountry = 'Brazil';
+Q054,SELECT AVG(Total) FROM Invoice WHERE BillingCountry = 'Germany';
+Q055,SELECT AVG(Total) FROM Invoice WHERE BillingCountry = 'Ireland';
+Q056,SELECT COUNT(*) FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE i.CustomerId = c.CustomerId AND g.Name = 'Metal');
+Q057,SELECT COUNT(*) FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE i.CustomerId = c.CustomerId AND g.Name = 'Latin');
+Q058,SELECT COUNT(*) FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE i.CustomerId = c.CustomerId AND g.Name = 'Jazz');
+Q059,SELECT COUNT(*) FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE i.CustomerId = c.CustomerId AND g.Name = 'Blues');
+Q060,SELECT COUNT(*) FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE i.CustomerId = c.CustomerId AND g.Name = 'Reggae');
+Q061,SELECT COUNT(*) FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE i.CustomerId = c.CustomerId AND g.Name = 'Pop');
+Q062,"WITH s AS (SELECT strftime('%Y', i.InvoiceDate) AS y, g.Name AS g, SUM(il.Quantity) AS n FROM InvoiceLine il JOIN Invoice i ON i.InvoiceId = il.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId GROUP BY y, g.GenreId), r AS (SELECT *, RANK() OVER (PARTITION BY y ORDER BY n DESC) AS rk FROM s) SELECT y, g, n FROM r WHERE rk = 1 ORDER BY y;"
+Q063,"SELECT e.FirstName || ' ' || e.LastName, SUM(i.Total) AS rev FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY e.EmployeeId ORDER BY rev DESC;"
+Q064,"SELECT e.FirstName || ' ' || e.LastName, SUM(i.Total) AS rev FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2021' GROUP BY e.EmployeeId ORDER BY rev DESC;"
+Q065,"SELECT e.FirstName || ' ' || e.LastName, SUM(i.Total) AS rev FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2022' GROUP BY e.EmployeeId ORDER BY rev DESC;"
+Q066,"SELECT e.FirstName || ' ' || e.LastName, SUM(i.Total) AS rev FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2023' GROUP BY e.EmployeeId ORDER BY rev DESC;"
+Q067,"SELECT e.FirstName || ' ' || e.LastName, SUM(i.Total) AS rev FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2024' GROUP BY e.EmployeeId ORDER BY rev DESC;"
+Q068,"SELECT e.FirstName || ' ' || e.LastName, SUM(i.Total) AS rev FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId WHERE strftime('%Y', i.InvoiceDate) = '2025' GROUP BY e.EmployeeId ORDER BY rev DESC;"
+Q069,"SELECT ROUND(100.0 * (SELECT SUM(s) FROM (SELECT SUM(Total) AS s FROM Invoice GROUP BY CustomerId ORDER BY s DESC LIMIT 3)) / (SELECT SUM(Total) FROM Invoice), 2);"
+Q070,"SELECT ROUND(100.0 * (SELECT SUM(s) FROM (SELECT SUM(Total) AS s FROM Invoice GROUP BY CustomerId ORDER BY s DESC LIMIT 5)) / (SELECT SUM(Total) FROM Invoice), 2);"
+Q071,"SELECT ROUND(100.0 * (SELECT SUM(s) FROM (SELECT SUM(Total) AS s FROM Invoice GROUP BY CustomerId ORDER BY s DESC LIMIT 10)) / (SELECT SUM(Total) FROM Invoice), 2);"
+Q072,"SELECT ROUND(100.0 * (SELECT SUM(s) FROM (SELECT SUM(Total) AS s FROM Invoice GROUP BY CustomerId ORDER BY s DESC LIMIT 15)) / (SELECT SUM(Total) FROM Invoice), 2);"
+Q073,"SELECT ROUND(100.0 * (SELECT SUM(s) FROM (SELECT SUM(Total) AS s FROM Invoice GROUP BY CustomerId ORDER BY s DESC LIMIT 20)) / (SELECT SUM(Total) FROM Invoice), 2);"
+Q074,"SELECT m, rev, rev - LAG(rev) OVER (ORDER BY m) AS diff FROM (SELECT CAST(strftime('%m', InvoiceDate) AS INTEGER) AS m, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2021' GROUP BY m) ORDER BY m;"
+Q075,"SELECT m, rev, rev - LAG(rev) OVER (ORDER BY m) AS diff FROM (SELECT CAST(strftime('%m', InvoiceDate) AS INTEGER) AS m, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2022' GROUP BY m) ORDER BY m;"
+Q076,"SELECT m, rev, rev - LAG(rev) OVER (ORDER BY m) AS diff FROM (SELECT CAST(strftime('%m', InvoiceDate) AS INTEGER) AS m, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2023' GROUP BY m) ORDER BY m;"
+Q077,"SELECT m, rev, rev - LAG(rev) OVER (ORDER BY m) AS diff FROM (SELECT CAST(strftime('%m', InvoiceDate) AS INTEGER) AS m, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2024' GROUP BY m) ORDER BY m;"
+Q078,"SELECT m, rev, rev - LAG(rev) OVER (ORDER BY m) AS diff FROM (SELECT CAST(strftime('%m', InvoiceDate) AS INTEGER) AS m, SUM(Total) AS rev FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2025' GROUP BY m) ORDER BY m;"
+Q079,"SELECT ar.Name, COUNT(DISTINCT pt.PlaylistId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId JOIN Track t ON t.AlbumId = al.AlbumId JOIN PlaylistTrack pt ON pt.TrackId = t.TrackId GROUP BY ar.ArtistId HAVING n > 2;"
+Q080,"SELECT ar.Name, COUNT(DISTINCT pt.PlaylistId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId JOIN Track t ON t.AlbumId = al.AlbumId JOIN PlaylistTrack pt ON pt.TrackId = t.TrackId GROUP BY ar.ArtistId HAVING n > 3;"
+Q081,"SELECT ar.Name, COUNT(DISTINCT pt.PlaylistId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId JOIN Track t ON t.AlbumId = al.AlbumId JOIN PlaylistTrack pt ON pt.TrackId = t.TrackId GROUP BY ar.ArtistId HAVING n > 4;"
+Q082,"SELECT ar.Name, COUNT(DISTINCT pt.PlaylistId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId JOIN Track t ON t.AlbumId = al.AlbumId JOIN PlaylistTrack pt ON pt.TrackId = t.TrackId GROUP BY ar.ArtistId HAVING n > 5;"
+Q083,"SELECT ar.Name, COUNT(DISTINCT pt.PlaylistId) AS n FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId JOIN Track t ON t.AlbumId = al.AlbumId JOIN PlaylistTrack pt ON pt.TrackId = t.TrackId GROUP BY ar.ArtistId HAVING n > 6;"
+Q084,"WITH s AS (SELECT CustomerId, SUM(Total) AS t FROM Invoice GROUP BY CustomerId) SELECT COUNT(*) FROM s WHERE t > (SELECT AVG(t) FROM s);"
+Q085,"WITH s AS (SELECT CustomerId, SUM(Total) AS t FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2021' GROUP BY CustomerId) SELECT COUNT(*) FROM s WHERE t > (SELECT AVG(t) FROM s);"
+Q086,"WITH s AS (SELECT CustomerId, SUM(Total) AS t FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2022' GROUP BY CustomerId) SELECT COUNT(*) FROM s WHERE t > (SELECT AVG(t) FROM s);"
+Q087,"WITH s AS (SELECT CustomerId, SUM(Total) AS t FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2023' GROUP BY CustomerId) SELECT COUNT(*) FROM s WHERE t > (SELECT AVG(t) FROM s);"
+Q088,"WITH s AS (SELECT CustomerId, SUM(Total) AS t FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2024' GROUP BY CustomerId) SELECT COUNT(*) FROM s WHERE t > (SELECT AVG(t) FROM s);"
+Q089,"WITH s AS (SELECT CustomerId, SUM(Total) AS t FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2025' GROUP BY CustomerId) SELECT COUNT(*) FROM s WHERE t > (SELECT AVG(t) FROM s);"
+Q090,"SELECT t.Name, ROUND(t.Milliseconds / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Rock' ORDER BY t.Milliseconds DESC LIMIT 1;"
+Q091,"SELECT t.Name, ROUND(t.Milliseconds / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Jazz' ORDER BY t.Milliseconds DESC LIMIT 1;"
+Q092,"SELECT t.Name, ROUND(t.Milliseconds / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Metal' ORDER BY t.Milliseconds DESC LIMIT 1;"
+Q093,"SELECT t.Name, ROUND(t.Milliseconds / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Latin' ORDER BY t.Milliseconds DESC LIMIT 1;"
+Q094,"SELECT t.Name, ROUND(t.Milliseconds / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Pop' ORDER BY t.Milliseconds DESC LIMIT 1;"
+Q095,"SELECT t.Name, ROUND(t.Milliseconds / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Blues' ORDER BY t.Milliseconds DESC LIMIT 1;"

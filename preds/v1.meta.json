@@ -1,0 +1,14 @@
+{
+  "mode": "in_session",
+  "model": "claude-sonnet-5-5",
+  "prompt_path": "prompts/v1.txt",
+  "prompt_sha": "8c06e4d6ccb14686",
+  "replayable_by_script": false,
+  "splits": {
+    "tuning": {
+      "created": "2026-12-10T14:24:33+00:00",
+      "n": 50
+    }
+  },
+  "tag": "v1"
+}
