@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text-to-SQL Lab</title>
+<meta name="claude:search" content="Interactive explorer of a text-to-SQL evaluation on the Chinook music-store database. Browse 95 natural-language questions, see the SQL a model wrote next to the reference SQL, and filter by difficulty, question family, prompt version and verdict. Shows tuning-set runs of two prompts and the frozen-set run scored once, with an honest-limits note. Also known as a text2sql execution-accuracy results viewer.">
+<style>
+/* Plan: utilitarian results explorer. Summary tiles, one filter bar, a list of question cards with SQL side by side. */
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--good:#047857;--goodbg:#d1fae5;--bad:#b91c1c;--badbg:#fee2e2;--code:#f3f4f6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1419;--card:#171d25;--ink:#e6e9ee;--muted:#9aa4b2;--line:#2a323d;--accent:#6ea0ff;--good:#6ee7b7;--goodbg:#064e3b;--bad:#fca5a5;--badbg:#7f1d1d;--code:#0f1419;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;font-size:15px}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:28px;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}.lead{color:var(--muted);max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile .n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}.tile .l{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+select,input[type=search]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:140px}
+.q{display:flex;flex-direction:column;gap:8px}
+.qh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.id{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.badge{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}
+.ok{background:var(--goodbg);color:var(--good)}.no{background:var(--badbg);color:var(--bad)}
+.tag{font-size:12px;color:var(--muted)}
+.sqls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:720px){.sqls{grid-template-columns:1fr}}
+.sqls div>b{font-size:12px;color:var(--muted);font-weight:600}
+pre{margin:3px 0 0;background:var(--code);border-radius:6px;padding:8px 10px;overflow:auto;font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+.note{border-left:3px solid var(--accent)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.count{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Text-to-SQL Lab</h1>
+    <p class="lead">95 questions about the Chinook music store, graded by running the predicted SQL and comparing its result with the reference result. Tuning questions were used to improve the prompt. Frozen questions were answered once with the locked prompt.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card note">
+    <b>Read this before the numbers.</b>
+    <ul>
+      <li>The model that answered is the one that built this benchmark in the same session, so the score is author-contaminated, not an independent measure.</li>
+      <li>Questions come from 18 templates on one small database, so the frozen set tests new parameter values, not new kinds of questions.</li>
+      <li>A near-perfect score shows the pipeline works. It says little about how well a model handles your warehouse.</li>
+    </ul>
+  </div>
+  <div class="card filters">
+    <label>Run<select id="run"></select></label>
+    <label>Difficulty<select id="diff"><option value="">All</option><option>easy</option><option>medium</option><option>hard</option></select></label>
+    <label>Verdict<select id="ver"><option value="">All</option><option value="correct">Correct</option><option value="wrong">Wrong</option></select></label>
+    <label>Family<select id="fam"></select></label>
+    <label>Search<input id="s" type="search" placeholder="question text"></label>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+<script>
+const RUNS=[["tuning|v1","Prompt v1 on tuning (50)"],["tuning|v2","Prompt v2 on tuning (50)"],["frozen|v2","Prompt v2 on frozen (45, scored once)"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let DATA=[];
+function render(){
+  const [sp,pr]=$("run").value.split("|");
+  const rows=DATA.filter(r=>r.split===sp&&r.prompt===pr);
+  const f=rows.filter(r=>(!$("diff").value||r.difficulty===$("diff").value)&&(!$("fam").value||r.family===$("fam").value)&&
+    (!$("ver").value||($("ver").value==="correct"?r.verdict==="correct":r.verdict!=="correct"))&&
+    (!$("s").value||r.question.toLowerCase().includes($("s").value.toLowerCase())));
+  $("count").textContent=f.length+" of "+rows.length+" questions";
+  $("list").innerHTML=f.map(r=>`<div class="card q"><div class="qh"><span class="id">${r.id}</span><span class="badge ${r.verdict==="correct"?"ok":"no"}">${r.verdict==="correct"?"correct":esc(r.verdict)}</span><span class="tag">${r.difficulty} · ${r.family}</span></div>
+  <div>${esc(r.question)}</div><div class="sqls"><div><b>Model SQL</b><pre>${esc(r.pred_sql)}</pre></div><div><b>Reference SQL</b><pre>${esc(r.gold_sql)}</pre></div></div></div>`).join("");
+}
+function tiles(){
+  const t=(sp,pr)=>{const r=DATA.filter(x=>x.split===sp&&x.prompt===pr);const k=r.filter(x=>x.verdict==="correct").length;return k+"/"+r.length};
+  $("tiles").innerHTML=[["Prompt v1, tuning",t("tuning","v1")],["Prompt v2, tuning",t("tuning","v2")],["Prompt v2, frozen",t("frozen","v2")],["Trivial baseline, frozen","0/45"]]
+   .map(([l,n])=>`<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+fetch("demo_data.json").then(r=>r.json()).then(d=>{
+  DATA=d;
+  $("run").innerHTML=RUNS.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+  $("run").value="tuning|v1";
+  const fams=[...new Set(d.map(x=>x.family))].sort();
+  $("fam").innerHTML='<option value="">All</option>'+fams.map(f=>`<option>${f}</option>`).join("");
+  tiles();render();
+  ["run","diff","ver","fam"].forEach(i=>$(i).addEventListener("change",render));$("s").addEventListener("input",render);
+}).catch(e=>{$("list").textContent="Could not load demo_data.json: "+e});
+</script>
+</body>
+</html>
